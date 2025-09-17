@@ -1,0 +1,857 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans antialiased transition-all duration-700;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 25%, #e2e8f0 50%, #cbd5e1 75%, #f1f5f9 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #0f172a;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+    animation: blobFloat 8s ease-in-out infinite;
+  }
+
+  .dark body {
+    background: linear-gradient(135deg, #000000 0%, #010101 20%, #020202 40%, #030303 60%, #000000 80%, #010101 100%);
+    color: #ffffff;
+  }
+
+  .dark body::before {
+    background:
+      radial-gradient(circle at 20% 80%, rgba(124, 58, 237, 0.12) 0%, transparent 60%),
+      radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.12) 0%, transparent 60%),
+      radial-gradient(circle at 40% 40%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+    animation: blobFloat 10s ease-in-out infinite reverse;
+  }
+  
+  * {
+    @apply focus:outline-none;
+  }
+
+  *:focus-visible {
+    @apply ring-2 ring-primary-400 ring-offset-2 ring-offset-cinema-midnight;
+  }
+
+  /* Custom Chill Cursor */
+  * {
+    cursor: none;
+  }
+
+  html {
+    cursor: none;
+  }
+
+  body {
+    cursor: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin: 2px;
+  }
+
+  .dark ::-webkit-scrollbar-track {
+    background: rgba(10, 10, 10, 0.3);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #4f46e5, #7c3aed);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    transition: all 0.3s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #6366f1, #8b5cf6);
+    transform: scale(1.1);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .animated-blob {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
+    animation: blobFloat 8s ease-in-out infinite;
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    pointer-events: none;
+  }
+
+  .animated-blob.dark {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+    animation: blobPulse 6s ease-in-out infinite;
+  }
+
+  .immersive-blob {
+    position: fixed;
+    top: 10%;
+    left: 10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, transparent 60%);
+    animation: blobFloat 12s ease-in-out infinite reverse;
+    z-index: -2;
+  }
+
+  .immersive-blob:nth-child(2) {
+    top: 60%;
+    left: 70%;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 60%);
+    animation: blobPulse 10s ease-in-out infinite;
+  }
+
+  .immersive-blob:nth-child(3) {
+    top: 30%;
+    left: 60%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.06) 0%, transparent 50%);
+    animation: blobFloat 14s ease-in-out infinite;
+  }
+  
+  
+}
+
+.video-container {
+  @apply relative w-full h-0 pb-[56.25%] rounded-xl overflow-hidden shadow-lg;
+}
+
+.video-container video {
+  @apply absolute top-0 left-0 w-full h-full object-cover;
+}
+
+.chat-message {
+  @apply p-4 rounded-2xl mb-4 max-w-sm break-words shadow-lg backdrop-blur-sm border border-gray-200/30 dark:border-gray-700/30 hover:shadow-xl transition-all duration-300;
+}
+
+.chat-message.own {
+  @apply bg-gradient-to-r from-blue-500 to-purple-500 text-white ml-auto shadow-xl hover:shadow-2xl;
+}
+
+.chat-message.other {
+  @apply bg-gray-100/80 dark:bg-gray-700/80 text-gray-900 dark:text-gray-100 border-gray-200/50 dark:border-gray-600/50 hover:bg-gray-200/80 dark:hover:bg-gray-600/80 transition-all duration-300;
+}
+
+.chat-input {
+  @apply w-full px-6 py-4 bg-white/70 dark:bg-gray-800/70 border border-gray-300/50 dark:border-gray-600/50 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-500 focus:border-blue-400 dark:focus:border-blue-500 transition-all duration-300 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 backdrop-blur-sm hover:bg-white/80 dark:hover:bg-gray-800/80 focus:bg-white/90 dark:focus:bg-gray-800/90 shadow-sm hover:shadow-md focus:shadow-lg resize-none;
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+.scale-in {
+  animation: scaleIn 0.4s ease-out;
+}
+
+.bounce-subtle {
+  animation: bounceSubtle 0.8s ease-in-out;
+}
+
+.pulse-soft {
+  animation: pulseSoft 3s infinite;
+}
+
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+.cinema-entrance {
+  animation: cinemaEntrance 1s ease-out;
+}
+
+.neon-flicker {
+  animation: neonFlicker 0.1s infinite linear alternate;
+}
+
+.shimmer {
+  animation: shimmer 2s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.gradient-shift {
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientShift 4s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { 
+    transform: scale(0.9); 
+    opacity: 0; 
+  }
+  to { 
+    transform: scale(1); 
+    opacity: 1; 
+  }
+}
+
+@keyframes bounceSubtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3), 0 0 40px rgba(139, 92, 246, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.5), 0 0 60px rgba(139, 92, 246, 0.4), 0 0 80px rgba(59, 130, 246, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.6), 0 0 60px rgba(99, 102, 241, 0.3), 0 0 100px rgba(59, 130, 246, 0.1);
+  }
+}
+
+@keyframes cinemaEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(50px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05) translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes neonFlicker {
+  0% { opacity: 1; }
+  50% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -30px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+}
+
+@keyframes blobPulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+@keyframes cursorGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.5), 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.8), 0 0 30px rgba(59, 130, 246, 0.5), 0 0 40px rgba(251, 191, 36, 0.2);
+  }
+}
+
+@keyframes cursorPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.cursor-glow {
+  animation: cursorGlow 2s ease-in-out infinite;
+}
+
+.cursor-pulse {
+  animation: cursorPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes cursorSparkle {
+  0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1) rotate(180deg); opacity: 1; }
+}
+
+@keyframes cursorTrail {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes cursorRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.cursor-sparkle {
+  animation: cursorSparkle 2s ease-in-out infinite;
+}
+
+.cursor-trail {
+  animation: cursorTrail 0.5s ease-out forwards;
+}
+
+.cursor-rotate {
+  animation: cursorRotate 3s linear infinite;
+}
+
+/* Vaporization/Mist Effect */
+@keyframes vaporize {
+  0% {
+    transform: scale(0.8) translateY(0px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.2) translateY(-100px);
+    opacity: 0;
+  }
+}
+
+@keyframes mistFloat {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px) scale(1);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translateX(20px) translateY(-10px) scale(1.1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateX(-15px) translateY(-20px) scale(0.9);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translateX(10px) translateY(-15px) scale(1.05);
+    opacity: 0.6;
+  }
+}
+
+@keyframes vaporRise {
+  0% {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.vapor-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, rgba(59, 130, 246, 0.05) 50%, transparent 100%);
+  animation: vaporize 8s ease-out infinite;
+  pointer-events: none;
+}
+
+.mist-cloud {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(139, 92, 246, 0.08) 0%, rgba(59, 130, 246, 0.04) 70%, transparent 100%);
+  animation: mistFloat 12s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.vapor-stream {
+  position: absolute;
+  width: 2px;
+  height: 100px;
+  background: linear-gradient(to top, rgba(124, 58, 237, 0.2), rgba(59, 130, 246, 0.1), transparent);
+  animation: vaporRise 6s linear infinite;
+  pointer-events: none;
+}
+
+/* Bubble Stream Effect */
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes bubbleFloat {
+  0%, 100% {
+    transform: translateX(0px) scale(1);
+  }
+  25% {
+    transform: translateX(10px) scale(1.1);
+  }
+  50% {
+    transform: translateX(-8px) scale(0.9);
+  }
+  75% {
+    transform: translateX(6px) scale(1.05);
+  }
+}
+
+.bubble-stream {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.3) 0%, rgba(59, 130, 246, 0.2) 50%, rgba(251, 191, 36, 0.1) 100%);
+  animation: bubbleRise 8s ease-out infinite;
+  pointer-events: none;
+  backdrop-filter: blur(1px);
+}
+
+.bubble-float {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, rgba(124, 58, 237, 0.15) 70%, transparent 100%);
+  animation: bubbleFloat 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.bubble-sparkle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.4) 0%, rgba(124, 58, 237, 0.2) 100%);
+  animation: bubbleRise 10s ease-out infinite;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-secondary-400 dark:bg-secondary-600 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-secondary-500 dark:bg-secondary-500;
+}
+
+.glass-bg {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass-bg {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.video-grid-1 {
+  @apply grid grid-cols-1 gap-4;
+}
+
+.video-grid-2 {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+}
+
+.video-grid-3 {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4;
+}
+
+.video-grid-4 {
+  @apply grid grid-cols-2 md:grid-cols-4 gap-4;
+}
+
+.video-grid-many {
+  @apply grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4;
+}
+
+.notification-enter {
+  transform: translateX(100%);
+}
+
+.notification-enter-active {
+  transform: translateX(0);
+  transition: transform 300ms ease-out;
+}
+
+.notification-exit {
+  transform: translateX(0);
+}
+
+.notification-exit-active {
+  transform: translateX(100%);
+  transition: transform 300ms ease-in;
+}
+
+.skeleton {
+  @apply animate-pulse bg-secondary-200 dark:bg-secondary-700 rounded;
+}
+
+.tooltip {
+  @apply absolute z-50 px-2 py-1 text-sm text-white bg-secondary-900 dark:bg-secondary-100 dark:text-secondary-900 rounded-lg opacity-0 invisible transition-all duration-200 transform translate-y-1;
+}
+
+.tooltip.show {
+  @apply opacity-100 visible translate-y-0;
+}
+
+@media (max-width: 768px) {
+  .mobile-hidden {
+    @apply hidden;
+  }
+
+  .immersive-blob {
+    display: none;
+  }
+
+  body::before {
+    animation: none;
+  }
+
+  .dark body::before {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-blob,
+  .immersive-blob,
+  body::before,
+  .dark body::before {
+    animation: none;
+  }
+
+  .immersive-text {
+    animation: none;
+  }
+
+  .dark .immersive-text {
+    animation: none;
+  }
+
+  /* Disable all motion-based animations */
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Performance optimizations for animations */
+.animated-blob,
+.immersive-blob,
+.floating-element {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.smooth-animation {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+@media (min-width: 769px) {
+  .desktop-hidden {
+    @apply hidden;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Hide custom cursor on touch devices (mobile phones, tablets, iPads) */
+@media (hover: none) and (pointer: coarse) {
+  * {
+    cursor: auto !important;
+  }
+
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* Hide custom cursor on small screens (mobile and tablets) */
+@media (max-width: 1024px) {
+  * {
+    cursor: auto !important;
+  }
+
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* Hide custom cursor on devices that prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    cursor: auto !important;
+  }
+
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* Additional media query for tablets and iPads specifically */
+@media (min-width: 768px) and (max-width: 1024px) and (hover: none) {
+  * {
+    cursor: auto !important;
+  }
+
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* Responsive Design Improvements */
+
+/* Mobile First Approach */
+@media (max-width: 640px) {
+  /* Reduce background effects on mobile for performance */
+  .vapor-particle,
+  .mist-cloud,
+  .vapor-stream,
+  .bubble-stream,
+  .bubble-float,
+  .bubble-sparkle {
+    display: none;
+  }
+
+  /* Simplify blob animations on mobile */
+  .animate-blob-float {
+    animation-duration: 20s;
+    opacity: 0.3;
+  }
+
+  /* Adjust marquee for mobile */
+  .marquee-container {
+    height: 200px;
+  }
+
+  /* Make cards more mobile-friendly */
+  .feature-card,
+  .testimonial-card {
+    margin: 0.5rem;
+    padding: 1rem;
+  }
+
+  /* Adjust hero text sizes */
+  .hero-title {
+    font-size: 2.5rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem !important;
+    line-height: 1.4 !important;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  /* Tablet optimizations */
+  .vapor-particle,
+  .mist-cloud,
+  .vapor-stream {
+    opacity: 0.6;
+  }
+
+  .bubble-stream,
+  .bubble-float,
+  .bubble-sparkle {
+    opacity: 0.7;
+  }
+
+  /* Adjust marquee height for tablets */
+  .marquee-container {
+    height: 250px;
+  }
+
+  /* Hero text adjustments */
+  .hero-title {
+    font-size: 3.5rem !important;
+  }
+
+  .hero-subtitle {
+    font-size: 1.5rem !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* Small desktop optimizations */
+  .vapor-particle,
+  .mist-cloud,
+  .vapor-stream,
+  .bubble-stream,
+  .bubble-float,
+  .bubble-sparkle {
+    opacity: 0.8;
+  }
+
+  /* Hero text for small desktops */
+  .hero-title {
+    font-size: 4rem !important;
+  }
+
+  .hero-subtitle {
+    font-size: 1.75rem !important;
+  }
+}
+
+@media (min-width: 1025px) {
+  /* Large desktop - full effects */
+  .vapor-particle,
+  .mist-cloud,
+  .vapor-stream,
+  .bubble-stream,
+  .bubble-float,
+  .bubble-sparkle {
+    opacity: 1;
+  }
+
+  /* Hero text for large screens */
+  .hero-title {
+    font-size: 5rem !important;
+  }
+
+  .hero-subtitle {
+    font-size: 2rem !important;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .vapor-particle,
+  .mist-cloud,
+  .bubble-stream,
+  .bubble-float,
+  .bubble-sparkle {
+    filter: blur(0.5px);
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-title {
+    font-size: 2rem !important;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem !important;
+  }
+
+  /* Reduce background effects in landscape mobile */
+  .vapor-particle,
+  .mist-cloud,
+  .vapor-stream,
+  .bubble-stream,
+  .bubble-float,
+  .bubble-sparkle {
+    opacity: 0.3;
+  }
+}
